@@ -1,0 +1,25 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Build output
+/dist/
+
+# Dependencies
+/vendor/
+node_modules/
+
+# Logs
+*.log
+error_log
+debug.log
+
+# Secrets / deploy config. sftp.json holds a plaintext FTP password.
+sftp.json
+**/sftp.json
+.env
+.env.*
