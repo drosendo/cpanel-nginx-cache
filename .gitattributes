@@ -2,6 +2,8 @@
 /.github        export-ignore
 /bin            export-ignore
 /dist           export-ignore
+/docs           export-ignore
+/README.md      export-ignore
 /.gitignore     export-ignore
 /.gitattributes export-ignore
 /.editorconfig  export-ignore
