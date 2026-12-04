@@ -4,7 +4,7 @@ Tags: cache, nginx, cpanel, purge, performance
 Requires at least: 5.7
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -58,8 +58,12 @@ Two authentication modes:
 * `wc_cpanel_cache_allow_non_production` — allow purging outside production.
 * `wc_cpanel_cache_key_file` — path of the auto-generated key file.
 * `wc_cpanel_cache_spawn_cron` — return false to stop the plugin spawning cron.
+* `wc_cpanel_cache_debug_log` — return true to write diagnostics to the error log when WP_DEBUG is off.
 
 == Changelog ==
+
+= 1.0.2 =
+* Diagnostic lines are written to the PHP error log only when WP_DEBUG is on, so the plugin no longer fills `wp-content/debug.log`. Use the `wc_cpanel_cache_debug_log` filter to override.
 
 = 1.0.1 =
 * Documentation and comment wording cleanup.

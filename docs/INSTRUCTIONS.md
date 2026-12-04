@@ -260,6 +260,7 @@ Update detection reads the public GitHub releases feed. Check **Plugins** for a 
 | `wc_cpanel_cache_allow_non_production` | `bool` | `false` | Permit purging outside production |
 | `wc_cpanel_cache_key_file` | `string` | `dirname(ABSPATH)/.wc-cache-key` | Location of the auto-generated key |
 | `wc_cpanel_cache_spawn_cron` | `bool` | `true` | Stop the plugin spawning its own cron run |
+| `wc_cpanel_cache_debug_log` | `bool` | `WP_DEBUG` | Log diagnostics when WP_DEBUG is off (`true`) or silence them (`false`) |
 
 ```php
 // Keep the key outside the account home entirely.

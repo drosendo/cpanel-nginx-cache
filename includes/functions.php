@@ -51,6 +51,34 @@ if (!function_exists('cpanel_nginx_cache_is_production_environment')) {
 	}
 }
 
+if (!function_exists('cpanel_nginx_cache_log')) {
+	/**
+	 * Write a diagnostic line to the PHP error log, but only when debugging.
+	 *
+	 * Every attempt is already stored in the plugin's status history and shown on
+	 * the settings screen, so this is a developer channel. Writing unconditionally
+	 * floods wp-content/debug.log on any install that leaves WP_DEBUG_LOG enabled.
+	 *
+	 * @param string $message Message to log.
+	 * @return void
+	 */
+	function cpanel_nginx_cache_log($message) {
+		$enabled = defined('WP_DEBUG') && WP_DEBUG;
+
+		/**
+		 * Filter whether a diagnostic line is written to the PHP error log.
+		 *
+		 * @param bool   $enabled Whether to log. Defaults to WP_DEBUG being on.
+		 * @param string $message Message to log.
+		 */
+		$enabled = (bool) apply_filters('wc_cpanel_cache_debug_log', $enabled, $message);
+
+		if ($enabled) {
+			error_log($message); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+		}
+	}
+}
+
 /*
  * Compatibility shim.
  *

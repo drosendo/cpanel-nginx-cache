@@ -4,7 +4,7 @@
  * Plugin URI:        https://rosendolabs.com/
  * Update URI:        https://github.com/drosendo/cpanel-nginx-cache
  * Description:       Purges the cPanel NGINX cache from WordPress, WP-CLI and automatic triggers. Refuses to purge outside production so staging never flushes live pages.
- * Version:           1.0.1
+ * Version:           1.0.2
  * Requires at least: 5.7
  * Requires PHP:      7.4
  * Author:            Rosendo Labs
@@ -21,7 +21,7 @@ if (!defined('ABSPATH')) {
 	exit;
 }
 
-define('CPANEL_NGINX_CACHE_VERSION', '1.0.1');
+define('CPANEL_NGINX_CACHE_VERSION', '1.0.2');
 define('CPANEL_NGINX_CACHE_FILE', __FILE__);
 define('CPANEL_NGINX_CACHE_DIR', plugin_dir_path(__FILE__));
 define('CPANEL_NGINX_CACHE_URL', plugin_dir_url(__FILE__));

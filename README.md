@@ -91,6 +91,7 @@ wp cpanel-cache reset_queue     # drop scheduled events and the queue
 | `wc_cpanel_cache_allow_non_production` | `false` | Permit purging outside production. |
 | `wc_cpanel_cache_key_file` | `dirname(ABSPATH)/.wc-cache-key` | Where the auto-generated encryption key lives. |
 | `wc_cpanel_cache_spawn_cron` | `true` | Return `false` to stop the plugin spawning its own cron run. |
+| `wc_cpanel_cache_debug_log` | `WP_DEBUG` | Write diagnostics to the error log when WP_DEBUG is off (`true`), or silence them (`false`). |
 
 ```php
 // Allow purging on a staging site that has its own NGINX cache.

@@ -174,7 +174,7 @@ if (!class_exists('WC_Cpanel_Cache_Purger')) {
 				)
 			);
 
-			error_log('cPanel Nginx Cache skipped: missing credentials | trigger=' . sanitize_key((string) $trigger_key));
+			cpanel_nginx_cache_log('cPanel Nginx Cache skipped: missing credentials | trigger=' . sanitize_key((string) $trigger_key));
 		}
 
 		// ------------------------------------------------------------------
@@ -268,7 +268,7 @@ if (!class_exists('WC_Cpanel_Cache_Purger')) {
 			);
 
 			if (empty($result['ok'])) {
-				error_log(
+				cpanel_nginx_cache_log(
 					sprintf(
 						'cPanel Nginx Cache %s failed [%s]: %s',
 						$function,
@@ -409,7 +409,7 @@ if (!class_exists('WC_Cpanel_Cache_Purger')) {
 			);
 
 			if (empty($result['ok'])) {
-				error_log(
+				cpanel_nginx_cache_log(
 					sprintf(
 						'cPanel Nginx Cache Failed [%s]: %s | %s',
 						$result['error_class'],
@@ -417,8 +417,8 @@ if (!class_exists('WC_Cpanel_Cache_Purger')) {
 						$context_summary
 					)
 				);
-			} elseif (defined('WP_DEBUG') && WP_DEBUG) {
-				error_log('cPanel Nginx Cache Cleared | ' . $context_summary);
+			} else {
+				cpanel_nginx_cache_log('cPanel Nginx Cache Cleared | ' . $context_summary);
 			}
 
 			return $result;
